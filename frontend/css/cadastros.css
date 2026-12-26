@@ -1,0 +1,50 @@
+/* =========================================================
+   Página de cadastros (cadastros.html): setor, grades de
+   cobertura/horários, filtros e seções de usuários/auditoria.
+   Abas, formulários e etiquetas vêm de estilo.css.
+   ========================================================= */
+
+/* setor */
+.barra-setor { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+
+/* formulário de setor (abre embaixo da barra do setor) */
+.form.form-setor { margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid var(--linha); border-bottom: 0; }
+
+
+/* listas */
+.tabela td.acoes { display: flex; gap: 6px; border-bottom: 0; } /* botões lado a lado */
+/* etiqueta roxa: escala fixa / administrador / empresa fechada */
+.etiqueta.fixa { background: #E3DDF1; }
+
+/* grades de cobertura e de horários */
+.grade-horarios { border-collapse: collapse; width: 100%; }
+.grade-horarios th, .grade-horarios td { text-align: center; padding: 6px 4px; border-bottom: 1px solid var(--linha); vertical-align: middle; }
+.grade-horarios th:first-child, .grade-horarios td:first-child { text-align: left; }
+.grade-horarios thead th { font-size: 14px; color: var(--tinta-suave); font-weight: 600; }
+/* célula da grade de cobertura: mínimo em cima, máximo embaixo */
+.cel { display: flex; flex-direction: column; gap: 3px; align-items: center; }
+.cel input { width: 62px; min-width: 0; padding: 5px 6px; text-align: center; }
+.cel input.max { font-size: 12.5px; color: var(--tinta-suave); }
+.atalhos { display: flex; gap: 6px; }
+.rodape-acoes { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* busca, filtros e paginação */
+.filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 16px 0 12px; }
+.filtros .busca { flex: 1 1 260px; }
+.filtros .busca input { width: 100%; }
+.paginacao { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; }
+.paginacao .acoes-pagina { display: flex; gap: 8px; align-items: center; }
+/* etiqueta do regime (5x2, 6x1...) na lista de funcionários */
+.etiqueta.regime { background: #E6F3EF; color: var(--acao-escura); }
+/* seção separada dentro da aba (requisitos, backup, link de senha) */
+.secao-cadastro { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--linha); }
+.secao-cadastro h3 { margin: 0 0 8px; font-size: 16px; }
+/* caixinhas dos dias da semana no requisito de cobertura */
+.dias-semana-check { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.dias-semana-check label { flex-direction: row; align-items: center; gap: 5px; }
+/* campo com o link de nova senha gerado (para copiar) */
+.link-gerado { width: min(720px, 100%); }
+/* linha de ações do backup e do link de senha */
+.backup-acoes { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+/* detalhes da auditoria: texto longo quebra sem estourar a tabela */
+.tabela td.detalhes-auditoria { max-width: 420px; overflow-wrap: anywhere; font-size: 13px; color: var(--tinta-suave); }

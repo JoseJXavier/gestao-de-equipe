@@ -1,0 +1,87 @@
+/* =========================================================
+   Página inicial (index.html): apresentação do sistema,
+   atalhos para as áreas e resumo da operação. Marca, botão-link
+   e etiquetas vêm de estilo.css.
+   ========================================================= */
+
+/* ---------- hero ---------- */
+.hero {
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center;
+  background: var(--tinta); color: #fff; border-radius: 14px; padding: 40px;
+}
+/* marca no topo do hero (base em estilo.css) */
+.hero .marca { letter-spacing: 0.02em; }
+.hero h1 { font-size: 38px; line-height: 1.12; margin: 0 0 14px; }
+.hero-sub { color: #C7D2DE; margin: 0 0 26px; max-width: 56ch; }
+.hero-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+/* botão-link secundário do hero (base em estilo.css) */
+a.botao.secundario { background: transparent; border: 1px solid #5A6775; color: #fff; }
+a.botao.secundario:hover { background: rgba(255, 255, 255, 0.08); }
+
+/* mini grade decorativa do hero */
+.hero-grade { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 18px; }
+.mini-semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 8px; }
+.mini-semana span { text-align: center; font-size: 12px; font-weight: 600; color: #93A5B8; }
+.mini-linha { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 6px; }
+.mini-linha i { display: block; height: 30px; border-radius: 6px; }
+.mini-linha i.c1 { background: #EBB93F; }
+.mini-linha i.c2 { background: #3F7FC0; }
+.mini-linha i.folga { background: repeating-linear-gradient(135deg, #33424F 0 5px, #2A3742 5px 10px); }
+.mini-legenda { margin: 12px 0 0; font-size: 13px; color: #93A5B8; text-align: center; }
+
+/* ---------- cartões das áreas ---------- */
+.cartoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+.cartao {
+  display: block; background: var(--painel); border: 1px solid var(--linha); border-radius: 12px;
+  padding: 22px; color: var(--tinta); text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.cartao:hover { border-color: var(--acao); transform: translateY(-2px); }
+.cartao-icone {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 46px; height: 46px; border-radius: 11px; background: var(--ok-fundo); color: var(--acao-escura);
+  margin-bottom: 14px;
+}
+.cartao-icone svg { width: 25px; height: 25px; }
+.cartao h2 { margin: 0 0 8px; }
+.cartao p { margin: 0 0 16px; color: var(--tinta-suave); }
+.cartao-ir { font-weight: 600; color: var(--acao); }
+
+/* ---------- resumo da operação ---------- */
+.painel h3 { font-size: 16px; font-weight: 600; margin: 0 0 10px; }
+.numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0 24px; }
+.numero { border: 1px solid var(--linha); border-radius: 10px; padding: 16px; background: #F7F9FB; }
+.numero strong { display: block; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.numero span { color: var(--tinta-suave); font-size: 13.5px; }
+.numero.atencao { background: var(--aviso-fundo); border-color: var(--aviso-borda); }
+.resumo-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.linha-resumo {
+  display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between;
+  padding: 10px 0; border-bottom: 1px solid var(--linha);
+}
+.linha-resumo:last-child { border-bottom: 0; }
+.linha-resumo .nome { font-weight: 600; }
+.linha-resumo .detalhe { display: block; font-weight: 400; color: var(--tinta-suave); font-size: 13px; }
+.linha-resumo a { font-weight: 600; color: var(--acao); text-decoration: none; white-space: nowrap; }
+.linha-resumo a:hover { text-decoration: underline; }
+/* etiqueta de situação sem quebrar de linha nesta página
+   (base e cores ficam em estilo.css) */
+.etiqueta { padding: 2px 9px; white-space: nowrap; }
+
+/* ---------- como funciona ---------- */
+.passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; counter-reset: passo; }
+.passos li { counter-increment: passo; color: var(--tinta-suave); }
+.passos li::before {
+  content: counter(passo); display: flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 50%; background: var(--tinta); color: #fff;
+  font-weight: 700; margin-bottom: 10px;
+}
+.passos strong { color: var(--tinta); }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 28px 22px; }
+  .hero h1 { font-size: 30px; }
+  .cartoes, .passos { grid-template-columns: 1fr; }
+  .numeros { grid-template-columns: repeat(2, 1fr); }
+  .resumo-grade { grid-template-columns: 1fr; }
+}

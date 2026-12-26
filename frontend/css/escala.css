@@ -1,0 +1,81 @@
+/* =========================================================
+   Página da escala (escala.html): grade semanal, legenda,
+   balanço e a versão para imprimir. Barra de controles,
+   painéis e tabelas vêm de estilo.css.
+   ========================================================= */
+
+/* cores dos turnos (a página só escolhe a classe turno-0, turno-1...) */
+.turno-0 { --bg: #EBB93F; --fg: #2A2000; }
+.turno-1 { --bg: #3F7FC0; --fg: #FFFFFF; }
+.turno-2 { --bg: #7352AD; --fg: #FFFFFF; }
+.turno-3 { --bg: #2E9A7E; --fg: #FFFFFF; }
+.turno-4 { --bg: #CF6A43; --fg: #FFFFFF; }
+
+/* legenda */
+.legenda { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 14px; }
+.legenda li { display: flex; align-items: center; gap: 7px; }
+.amostra { width: 14px; height: 14px; border-radius: 3px; display: inline-block; background: var(--bg, #fff); }
+.amostra.folga { background: var(--folga); border: 1px solid var(--linha); }
+.amostra.ajuste { background: #fff; outline: 2px dashed var(--tinta); outline-offset: -3px; }
+
+/* grade da escala */
+table.grade { border-collapse: collapse; width: 100%; font-size: 13px; }
+.grade th, .grade td { border: 1px solid var(--linha); padding: 0; text-align: center; }
+.grade thead th { background: #F7F9FB; font-weight: 600; padding: 6px 4px; }
+.grade th.semana { text-align: left; padding: 7px 10px; font-weight: 600; background: #EAEFF4; }
+/* nome grudado na esquerda ao rolar a grade de lado */
+.grade th.nome {
+  position: sticky; left: 0; z-index: 1; background: #fff; text-align: left;
+  padding: 8px 12px; min-width: 150px; font-weight: 600; border-right: 2px solid var(--borda-campo);
+}
+.grade thead th.nome { background: #F7F9FB; }
+.grade .dia small { display: block; font-weight: 400; color: var(--tinta-suave); }
+.grade td { min-width: 62px; height: 40px; }
+.grade td.fds { background: var(--fds); }
+.grade td.folga { background: var(--folga); }
+.chip { display: block; margin: 3px; padding: 6px 2px; border-radius: 5px; font-weight: 600; font-size: 12.5px; background: var(--bg, #EBB93F); color: var(--fg, #2A2000); }
+.chip.ajuste { outline: 2px dashed var(--tinta); outline-offset: -3px; }
+.afastado-txt { font-size: 11.5px; color: var(--tinta-suave); font-weight: 600; }
+
+/* balanço */
+table.balanco { border-collapse: collapse; width: 100%; }
+.balanco th, .balanco td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--linha); }
+.balanco th { font-weight: 600; font-size: 14px; color: var(--tinta-suave); }
+.balanco td.num { font-variant-numeric: tabular-nums; }
+.barra { display: flex; height: 14px; border-radius: 4px; overflow: hidden; min-width: 160px; border: 1px solid var(--linha); }
+.barra .trab { background: var(--tinta); width: var(--w, 0); }
+.barra .fol { background: var(--folga); width: var(--w, 0); }
+.resumo-justica { margin: 0 0 12px; color: var(--tinta-suave); }
+
+/* busca e filtros (segunda barra de controles) */
+.controles .busca { flex: 1 1 280px; }
+.controles .busca input { width: 100%; }
+.filtros-escala { margin-top: 14px; }
+/* situação da escala: selo de rascunho ou de versão publicada */
+.status-publicacao { padding: 14px 18px; }
+.status-publicacao h2 { margin-bottom: 6px; }
+.status-linha { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.selo-status { display: inline-block; padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 13px; background: #E1E7ED; }
+.selo-status.publicada { background: var(--ok-fundo); color: var(--acao-escura); border: 1px solid var(--ok-borda); }
+.selo-status.rascunho { background: #FFF4D6; color: #6B4E00; border: 1px solid #E3C565; }
+/* cargo/regime embaixo do nome; texto de feriado na grade */
+.grade th.nome .detalhe { display: block; font-size: 11.5px; color: var(--tinta-suave); font-weight: 500; }
+.feriado-txt { font-size: 11.5px; color: var(--acao-escura); font-weight: 700; }
+
+/* impressão/PDF: folha A3 deitada, sem menu nem controles,
+   grade menor para caber e cores mantidas */
+@media print {
+  @page { size: A3 landscape; margin: 10mm; }
+  body { background: #fff; font-size: 11px; }
+  main { max-width: none; padding: 0; }
+  .menu, .controles, .status-publicacao, #mensagens, .sub { display: none !important; }
+  h1 { font-size: 20px; }
+  .painel { border: 0; padding: 0; margin-top: 12px; page-break-inside: avoid; }
+  .rolagem { overflow: visible; }
+  .moldura { border: 0; }
+  table.grade { font-size: 9.5px; }
+  .grade th.nome { position: static; min-width: 110px; }
+  .grade td { min-width: 38px; height: 28px; }
+  .chip { padding: 3px 1px; font-size: 9.5px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .grade td.folga, .amostra.folga { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

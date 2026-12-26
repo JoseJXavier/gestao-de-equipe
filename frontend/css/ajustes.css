@@ -1,0 +1,38 @@
+/* =========================================================
+   Página de ajustes (ajustes.html): trocas de folga,
+   afastamentos/substituições, mudança de horário e pendências.
+   Barra de controles, abas, formulários e etiquetas vêm de
+   estilo.css; aqui ficam as opções/cartões próprios das abas.
+   ========================================================= */
+
+.painel-aba h3 { font-size: 16px; font-weight: 600; margin: 22px 0 10px; }
+.painel-aba h3:first-child { margin-top: 0; }
+
+/* campo que estica para ocupar o espaço que sobra na linha */
+
+/* etiqueta de situação sem quebrar de linha nesta página
+   (base e cores ficam em estilo.css) */
+.etiqueta { padding: 2px 9px; white-space: nowrap; }
+
+/* listas e tabelas */
+.tabela td.acoes button + button { margin-left: 6px; }
+.tabela td .detalhe { display: block; color: var(--tinta-suave); font-size: 13px; }
+.alertas { margin: 6px 0 0; padding-left: 18px; color: var(--tinta-suave); font-size: 13.5px; }
+
+/* opções de troca e candidatos a substituição */
+.opcoes { display: grid; gap: 10px; margin: 12px 0; }
+.opcao { border: 1px solid var(--linha); border-radius: 8px; padding: 12px 14px; }
+.opcao.sem-candidato { background: var(--aviso-fundo); border-color: var(--aviso-borda); }
+.opcao .titulo { font-weight: 600; margin: 0 0 8px; }
+.opcao .titulo .detalhe { font-weight: 400; color: var(--tinta-suave); font-size: 13.5px; }
+.escolhas { display: flex; flex-wrap: wrap; gap: 6px; }
+.escolhas button.selecionado { background: var(--acao); color: #fff; border-color: var(--acao); }
+.linha-acoes { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-top: 12px; }
+.form .cresce, .linha-acoes .cresce { flex: 1 1 260px; }
+.form .cresce input, .linha-acoes .cresce input { width: 100%; }
+
+/* caixa de resultado (resumo, tudo certo) */
+.resumo { border: 1px solid var(--linha); border-radius: 8px; padding: 12px 14px; margin: 12px 0; }
+.resumo.ok { background: var(--ok-fundo); border-color: var(--ok-borda); }
+.resumo p { margin: 0; }
+.resumo p + p { margin-top: 6px; }

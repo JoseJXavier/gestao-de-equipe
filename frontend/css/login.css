@@ -1,0 +1,46 @@
+/* =========================================================
+   Página de login (login.html): cartão de entrar e as janelas
+   de criar conta e de senha. Cores, painéis, botões, marca e a
+   moldura das janelas vêm de estilo.css; aqui só o desenho
+   próprio desta página.
+   ========================================================= */
+
+/* coluna central estreita da página de entrada */
+.login-wrap { max-width: 520px; padding-top: 56px; }
+.login-wrap h1 { font-size: 32px; line-height: 1.15; }
+
+/* cartão de entrar (mesmo .painel das outras páginas) */
+.login-card { margin-top: 8px; }
+.login-card h2 { margin-bottom: 16px; }
+.login-card .msg { margin: 0 0 16px; }
+
+/* formulário em coluna, campos ocupando a largura do cartão */
+.form-login { display: flex; flex-direction: column; gap: 14px; }
+.form-login input { width: 100%; }
+.form-login > button[type=submit] { width: 100%; padding: 12px 18px; margin-top: 4px; }
+/* formulário escondido da janela de senha (esqueci x redefinir) */
+.form-login[hidden] { display: none !important; }
+/* "Esqueci minha senha": botão com cara de link */
+.link-botao {
+  background: transparent; color: var(--acao-escura); padding: 4px;
+  font-weight: 600; text-decoration: underline; align-self: center;
+}
+.link-botao:hover { background: transparent; color: var(--acao); }
+
+/* rodapé do cartão: caminho para quem ainda não tem conta */
+.login-criar {
+  margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--linha);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+}
+.login-criar p { margin: 0; color: var(--tinta-suave); }
+
+/* ---------- janelas flutuantes: criar conta e senha ----------
+   A moldura da janela (fundo escuro, cartão, topo, ações)
+   fica em estilo.css, igual à da tela do funcionário. */
+.modal-acoes button[type=submit] { padding: 9px 18px; }
+
+/* celular: menos respiro no topo e título menor */
+@media (max-width: 600px) {
+  .login-wrap { padding-top: 32px; }
+  .login-wrap h1 { font-size: 27px; }
+}

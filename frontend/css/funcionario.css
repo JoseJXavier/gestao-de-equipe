@@ -1,0 +1,147 @@
+/* =========================================================
+   Tela do funcionário (funcionario.html)
+   Mesmo padrão visual do resto: painéis, tabelas e etiquetas
+   vêm de estilo.css; aqui só o layout próprio desta tela:
+   calendário do mês fechado e a janela de afastamento.
+   ========================================================= */
+
+/* link de voltar para a escala */
+.voltar { margin: 0 0 10px; }
+.voltar a { color: var(--acao); font-weight: 600; text-decoration: none; }
+.voltar a:hover { text-decoration: underline; }
+
+/* topo de painel com título de um lado e controle do outro
+   (setas do mês, botão Adicionar) */
+.painel-topo {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  align-items: center; justify-content: space-between; margin-bottom: 8px;
+}
+.painel-topo h2 { margin: 0; }
+/* setas e campo do mês do calendário */
+.mes-controles { display: flex; gap: 6px; align-items: center; }
+.mes-controles input[type=month] { min-width: 0; padding: 5px 8px; }
+
+/* horários, afastamentos e banco de horas lado a lado
+   (empilham em tela estreita) */
+.grade-paineis {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px; align-items: start;
+}
+.grade-paineis .painel { margin-top: 18px; }
+
+/* números alinhados à direita, com largura fixa por dígito */
+.tabela td.num { text-align: right; font-variant-numeric: tabular-nums; }
+/* cores da situação da semana e do afastamento */
+.situacao-ok { background: var(--ok-fundo); color: var(--acao-escura); }
+.situacao-justificado { background: #E3DDF1; color: #3E2A6B; }
+.situacao-atencao { background: var(--aviso-fundo); color: var(--perigo); }
+.situacao-afastado { background: #E1E7ED; color: var(--tinta-suave); }
+/* 'ponto de atenção' clicável: sublinhado pontilhado que
+   fica contínuo ao passar o mouse ou focar pelo teclado */
+a.link-atencao {
+  display: inline-block; text-decoration: underline;
+  text-decoration-style: dotted; text-underline-offset: 3px; cursor: pointer;
+}
+a.link-atencao:hover, a.link-atencao:focus-visible { text-decoration-style: solid; }
+
+/* ---------- detalhe do ponto de atenção ---------- */
+.modal.modal-atencao { width: min(780px, 100%); }
+.atencao-alerta {
+  background: var(--aviso-fundo); border: 1px solid #E5B7AE; border-radius: 8px;
+  padding: 14px 16px; margin-bottom: 16px; font-size: 16px;
+}
+.atencao-alerta strong { color: var(--perigo); }
+.atencao-contas {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px; margin: 0 0 18px;
+}
+.atencao-contas div {
+  background: #F7F9FB; border: 1px solid var(--linha); border-radius: 8px; padding: 10px 12px;
+}
+.atencao-contas dt { color: var(--tinta-suave); font-size: 12.5px; font-weight: 600; }
+.atencao-contas dd { margin: 2px 0 0; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.atencao-secao { margin-top: 18px; }
+.atencao-secao h3 { margin: 0 0 8px; font-size: 16px; }
+.atencao-motivos { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.atencao-motivos li::marker { color: var(--perigo); }
+.atencao-motivos .detalhe { margin-top: 2px; font-size: 13.5px; line-height: 1.45; }
+.atencao-conclusao {
+  background: #F7F9FB; border-left: 4px solid var(--acao); border-radius: 0 8px 8px 0;
+  padding: 12px 14px; margin: 18px 0 4px; line-height: 1.5;
+}
+
+/* ---------- calendário do mês fechado ---------- */
+.legenda-calendario {
+  display: flex; flex-wrap: wrap; gap: 8px 18px;
+  margin: 10px 0 12px; padding: 0; list-style: none; font-size: 13.5px;
+}
+.legenda-calendario li { display: flex; align-items: center; gap: 7px; }
+.legenda-calendario .amostra {
+  width: 14px; height: 14px; border-radius: 3px; display: inline-block;
+  border: 1px solid var(--linha); background: #fff;
+}
+.legenda-calendario .amostra.trabalha { background: var(--ok-fundo); border-color: var(--ok-borda); }
+.legenda-calendario .amostra.folga { background: var(--folga); }
+.legenda-calendario .amostra.ferias { background: #E3DDF1; border-color: #B7A8DE; }
+.legenda-calendario .amostra.afastado { background: #E1E7ED; }
+.legenda-calendario .amostra.sem-escala { background: #fff; border-style: dashed; }
+.legenda-calendario .amostra.feriado { background: #FFF4D6; border-color: #E3C565; }
+
+.calendario {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+  border: 1px solid var(--linha); border-radius: 8px; overflow: hidden;
+}
+.calendario .dia-semana {
+  background: #F7F9FB; font-weight: 600; font-size: 13px; text-align: center;
+  padding: 7px 4px; border-bottom: 1px solid var(--linha);
+}
+.celula-dia {
+  min-height: 92px; padding: 7px 8px;
+  border-right: 1px solid var(--linha); border-bottom: 1px solid var(--linha);
+  display: flex; flex-direction: column; gap: 3px; font-size: 13px;
+}
+.celula-dia:nth-child(7n) { border-right: 0; }
+.celula-dia.vazia { background: #F7F9FB; }
+.celula-dia.fim-de-semana { background: var(--fds); }
+.celula-dia.ferias { background: #F1EDFA; }
+.celula-dia.afastado { background: #EDF1F5; }
+.celula-dia.folga { background: var(--folga); }
+.celula-dia.sem-escala { color: var(--tinta-suave); }
+.celula-dia.feriado { background: #FFF8E1; }
+.celula-dia.hoje { box-shadow: inset 0 0 0 2px var(--acao); }
+.celula-dia .numero-dia { font-weight: 700; font-size: 14px; }
+.celula-dia .turno-dia { font-weight: 600; }
+.celula-dia .horario-dia { color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.celula-dia .etiqueta { align-self: flex-start; }
+
+/* ---------- janelas flutuantes: afastamento e ponto de atenção ----------
+   A moldura da janela fica em estilo.css; aqui só a largura
+   um pouco maior desta tela e o formulário dela. */
+.modal { width: min(540px, 100%); }
+/* formulário da janela de afastamento, em coluna */
+.form-modal { display: flex; flex-direction: column; gap: 14px; }
+.form-modal input, .form-modal select { width: 100%; }
+/* duas datas/horas lado a lado (empilham no celular) */
+.form-linha { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-linha[hidden] { display: none; }
+
+/* tela estreita: calendário menor, horário do dia some
+   (continua no título da célula) e janela encosta no topo */
+@media (max-width: 760px) {
+  .celula-dia { min-height: 76px; padding: 5px 6px; font-size: 12px; }
+  .celula-dia .horario-dia { display: none; }
+  .form-linha { grid-template-columns: 1fr; }
+  /* janela encostada no topo em tela estreita (igual ao login) */
+  .modal-fundo { padding: 12px; align-items: flex-start; }
+  .modal { padding: 18px; }
+  .modal-acoes button { flex: 1; }
+}
+/* ---------- banco de horas ---------- */
+.banco-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.banco-cards div { background: #F7F9FB; border: 1px solid var(--linha); border-radius: 8px; padding: 10px 12px; }
+.banco-cards dt { color: var(--tinta-suave); font-size: 12.5px; font-weight: 600; }
+.banco-cards dd { margin: 2px 0 0; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.banco-cards dd.positivo { color: var(--acao-escura); }
+.banco-cards dd.negativo { color: var(--perigo); }
+/* formulário de lançamento do banco de horas */
+.form-banco { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 14px 0; padding: 14px 0; border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
