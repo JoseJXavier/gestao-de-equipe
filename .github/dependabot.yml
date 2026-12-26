@@ -1,0 +1,24 @@
+# Dependabot: toda semana ele confere se saiu versão nova das dependências
+# do npm e das GitHub Actions, e abre pull request de atualização quando houver.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      atualizacoes-menores:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
