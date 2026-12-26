@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!--
+  Página inicial: apresenta o sistema, dá atalho para as três
+  áreas (Escala, Cadastros e Ajustes) e mostra o resumo da
+  operação (números, situação de cada setor e trocas pendentes).
+  O resumo é montado por js/inicio.js; o visual vem de
+  css/estilo.css (compartilhado) + css/inicio.css (desta página).
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestão de equipe — escala de trabalho automática e justa</title>
+  <meta name="description" content="Monte a escala da equipe automaticamente, com balanço de trabalho e folgas, trocas de folga, substituições e mudança de horário sem bagunçar o setor.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/inicio.css">
+</head>
+<body>
+<main>
+  <!-- menu do topo (o nome da empresa e o botão Sair entram via js/comum.js) -->
+  <nav class="menu" aria-label="Principal">
+    <a href="index.html" aria-current="page">Início</a>
+    <a href="escala.html">Escala</a>
+    <a href="cadastros.html">Cadastros</a>
+    <a href="ajustes.html">Ajustes</a>
+  </nav>
+
+  <!-- abertura: chamada principal e mini grade decorativa (só desenho) -->
+  <section class="hero">
+    <div>
+      <p class="marca"><span class="marca-icone" aria-hidden="true">GE</span> Gestão de equipe</p>
+      <h1>Escala montada sozinha.<br>Folga dividida com justiça.</h1>
+      <p class="hero-sub">Cadastre setores, turnos e funcionários — o sistema distribui a equipe respeitando disponibilidade, jornada e descanso, mostra o balanço de trabalho e folgas de cada um e resolve trocas, férias e mudanças de horário sem deixar o setor descoberto.</p>
+      <div class="hero-acoes">
+        <a class="botao" href="escala.html">Ver a escala</a>
+        <a class="botao secundario" href="cadastros.html">Montar minha equipe</a>
+      </div>
+    </div>
+    <div class="hero-grade" aria-hidden="true">
+      <div class="mini-semana"><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span><span>dom</span></div>
+      <div class="mini-linha"><i class="c1"></i><i class="c1"></i><i class="folga"></i><i class="c2"></i><i class="c2"></i><i class="folga"></i><i class="folga"></i></div>
+      <div class="mini-linha"><i class="c2"></i><i class="folga"></i><i class="c1"></i><i class="c1"></i><i class="folga"></i><i class="c2"></i><i class="folga"></i></div>
+      <div class="mini-linha"><i class="folga"></i><i class="c2"></i><i class="c2"></i><i class="folga"></i><i class="c1"></i><i class="c1"></i><i class="folga"></i></div>
+      <div class="mini-linha"><i class="c1"></i><i class="c1"></i><i class="c2"></i><i class="folga"></i><i class="folga"></i><i class="c2"></i><i class="c1"></i></div>
+      <p class="mini-legenda">Cobertura completa, descanso respeitado, fins de semana divididos.</p>
+    </div>
+  </section>
+
+  <!-- avisos de sucesso/erro aparecem aqui (aria-live: leitor de tela anuncia) -->
+  <div id="mensagens" aria-live="polite"></div>
+
+  <!-- cartões de atalho para as três áreas -->
+  <section aria-label="Áreas do sistema">
+    <div class="cartoes">
+      <a class="cartao" href="escala.html">
+        <span class="cartao-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        </span>
+        <h2>Escala</h2>
+        <p>Gere a escala do setor por semanas e confira o balanço de dias trabalhados, folgas e fins de semana de cada funcionário.</p>
+        <span class="cartao-ir">Abrir a escala →</span>
+      </a>
+      <a class="cartao" href="cadastros.html">
+        <span class="cartao-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.2a3.5 3.5 0 0 1 0 5.9M17.5 14.9c2 .7 3.5 2.5 3.5 5.1"/></svg>
+        </span>
+        <h2>Cadastros</h2>
+        <p>Setores, turnos, quantas pessoas cada turno precisa, funcionários, jornada, escala fixa e disponibilidade de cada um.</p>
+        <span class="cartao-ir">Cadastrar a equipe →</span>
+      </a>
+      <a class="cartao" href="ajustes.html">
+        <span class="cartao-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>
+        </span>
+        <h2>Ajustes</h2>
+        <p>Trocas de folga com motivo e aprovação, férias e faltas com substituição, mudança de horário permanente e pendências.</p>
+        <span class="cartao-ir">Resolver ajustes →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- resumo preenchido por js/inicio.js com dados da API -->
+  <section class="painel" aria-label="Resumo da operação">
+    <h2>Resumo da operação</h2>
+    <p class="dica" id="resumo-periodo">Carregando os números da sua equipe...</p>
+    <div class="numeros" id="numeros"></div>
+    <div class="resumo-grade">
+      <div>
+        <h3>Setores nas próximas 4 semanas</h3>
+        <div id="setores-status"><p class="vazio">Carregando…</p></div>
+      </div>
+      <div>
+        <h3>Trocas aguardando aprovação</h3>
+        <div id="trocas-pendentes"><p class="vazio">Carregando…</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- passo a passo para quem está chegando -->
+  <section class="painel" aria-label="Como funciona">
+    <h2>Como funciona</h2>
+    <ol class="passos">
+      <li><strong>Cadastre a operação.</strong> Setores, turnos, cobertura mínima de cada turno e os funcionários, com jornada, escala fixa ou rotativa e os horários em que cada um pode trabalhar.</li>
+      <li><strong>Gere a escala.</strong> O sistema distribui a equipe respeitando disponibilidade, jornada, descanso entre turnos e folgas — e equilibra os fins de semana entre quem tem escala rotativa.</li>
+      <li><strong>Ajuste sem bagunçar.</strong> Troca de folga, férias, falta ou mudança de horário entram por cima da escala base, com o impacto conferido antes. Passadas as datas, tudo volta ao normal sozinho.</li>
+    </ol>
+  </section>
+</main>
+
+<!-- comum.js traz as ferramentas de todas as páginas; o segundo
+     script é só desta página. Ficam no fim para a tela já existir
+     quando eles rodarem. -->
+<script src="js/comum.js"></script>
+<script src="js/inicio.js"></script>
+</body>
+</html>

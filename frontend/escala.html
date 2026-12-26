@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!--
+  Página da escala: gera a escala do setor por semanas, mostra
+  a grade (quem trabalha em cada dia), o balanço de trabalho e
+  folgas, publica a versão oficial e exporta/imprime.
+  Quem cuida da tela é js/escala.js.
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escala | Gestão de equipe</title>
+  <meta name="description" content="Gere a escala da equipe por semanas, confira o balanço de trabalho e folgas e publique a versão oficial.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/escala.css">
+</head>
+<body>
+<main>
+  <!-- menu do topo (o nome da empresa e o botão Sair entram via js/comum.js) -->
+  <nav class="menu" aria-label="Principal">
+    <a href="index.html">Início</a>
+    <a href="escala.html" aria-current="page">Escala</a>
+    <a href="cadastros.html">Cadastros</a>
+    <a href="ajustes.html">Ajustes</a>
+  </nav>
+
+  <h1>Escala da equipe</h1>
+  <p class="sub">Escolha o setor e a semana inicial. O sistema monta a escala respeitando disponibilidade, jornada e as regras de descanso.</p>
+
+  <!-- setor, período e ações: gerar, publicar, exportar, imprimir -->
+  <section class="controles" aria-label="Gerar escala">
+    <label>Setor
+      <select id="setor"></select>
+    </label>
+    <label>Início (segunda-feira)
+      <input type="date" id="inicio">
+    </label>
+    <label>Semanas
+      <input type="number" id="semanas" min="1" max="12" value="4">
+    </label>
+    <button id="gerar" type="button">Gerar escala</button>
+    <button id="publicar" type="button" class="sec">Publicar escala</button>
+    <label>Exportar
+      <select id="fonte-exportacao">
+        <option value="atual">Escala atual</option>
+        <option value="publicada">Versão publicada</option>
+      </select>
+    </label>
+    <button id="exportar" type="button" class="sec">Excel (CSV)</button>
+    <button id="imprimir" type="button" class="sec">Imprimir / PDF</button>
+    <span class="dica">Gerar cria um rascunho versionado. Publicar guarda a versão oficial do período.</span>
+  </section>
+
+  <!-- rascunho x versão publicada do período (js/escala.js preenche) -->
+  <section class="painel status-publicacao" aria-label="Situação da escala">
+    <h2>Situação da escala</h2>
+    <div id="status-publicacao"><p class="dica">Carregando…</p></div>
+  </section>
+
+  <!-- busca e filtros da grade e do balanço -->
+  <section class="controles filtros-escala" aria-label="Buscar e filtrar funcionários">
+    <label class="busca">Buscar funcionário
+      <input type="search" id="busca-funcionario" placeholder="Nome, cargo ou habilidade…">
+    </label>
+    <label>Cargo
+      <select id="filtro-cargo"><option value="">Todos os cargos</option></select>
+    </label>
+    <label>Regime
+      <select id="filtro-regime">
+        <option value="">Todos os regimes</option>
+        <option value="5x2">5x2</option>
+        <option value="6x1">6x1</option>
+        <option value="12x36">12x36</option>
+        <option value="personalizado">Personalizado</option>
+      </select>
+    </label>
+    <span class="dica" id="contagem-filtro"></span>
+  </section>
+
+  <!-- avisos de sucesso/erro aparecem aqui (aria-live: leitor de tela anuncia) -->
+  <div id="mensagens" aria-live="polite"></div>
+
+  <!-- grade da escala: uma linha por funcionário, uma coluna por dia -->
+  <section class="painel">
+    <h2>Escala</h2>
+    <ul class="legenda" id="legenda"></ul>
+    <div class="rolagem moldura" id="grade"></div>
+  </section>
+
+  <!-- balanço: dias, folgas, fins de semana e horas de cada um -->
+  <section class="painel">
+    <h2>Balanço de trabalho e folgas</h2>
+    <p class="resumo-justica" id="justica"></p>
+    <div class="rolagem moldura" id="balanco"></div>
+  </section>
+</main>
+
+<!-- comum.js traz as ferramentas de todas as páginas; o segundo
+     script é só desta página. Ficam no fim para a tela já existir
+     quando eles rodarem. -->
+<script src="js/comum.js"></script>
+<script src="js/escala.js"></script>
+</body>
+</html>

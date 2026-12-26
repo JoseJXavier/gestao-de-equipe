@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!--
+  Página de entrada: entrar com e-mail e senha, criar a conta
+  de uma empresa nova e recuperar/redefinir a senha (as duas
+  últimas em janelas flutuantes). Quem cuida da tela é
+  js/login.js; a sessão fica num cookie guardado pelo servidor,
+  nada de senha fica salvo no navegador.
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar | Gestão de equipe</title>
+  <meta name="description" content="Entre na sua empresa ou crie uma conta para montar a escala da equipe automaticamente, com folgas divididas com justiça.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+<main class="login-wrap">
+  <p class="marca"><span class="marca-icone" aria-hidden="true">GE</span> Gestão de equipe</p>
+  <h1>Escala montada sozinha.<br>Folga dividida com justiça.</h1>
+  <p class="sub">Entre para ver a escala da sua empresa. Cada empresa enxerga só os próprios setores, funcionários e ajustes.</p>
+
+  <!-- cartão de entrar -->
+  <section class="painel login-card" aria-label="Entrar">
+    <h2>Entrar</h2>
+    <div id="mensagens" aria-live="polite"></div>
+    <form id="form-entrar" class="form-login" autocomplete="on">
+      <label>E-mail
+        <input type="email" id="entrar-email" autocomplete="email" required>
+      </label>
+      <label>Senha
+        <input type="password" id="entrar-senha" autocomplete="current-password" required>
+      </label>
+      <button type="submit" id="btn-entrar">Entrar</button>
+      <button type="button" class="link-botao" id="btn-esqueci">Esqueci minha senha</button>
+    </form>
+    <div class="login-criar">
+      <p>Sua empresa ainda não tem conta?</p>
+      <button type="button" class="sec" id="btn-abrir-criar">Criar conta da empresa</button>
+    </div>
+  </section>
+</main>
+
+<!-- Janela flutuante: cadastro de uma empresa nova -->
+<div class="modal-fundo" id="modal-criar" hidden>
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-criar" aria-describedby="dica-criar">
+    <div class="modal-topo">
+      <div>
+        <h2 id="titulo-criar">Criar conta da empresa</h2>
+        <p class="dica" id="dica-criar">A conta nasce como administradora de uma empresa nova e vazia, pronta para cadastrar setores, turnos e funcionários. Depois, em Cadastros &gt; Usuários e segurança, você adiciona as outras pessoas.</p>
+      </div>
+      <button type="button" class="sec mini modal-fechar" id="btn-fechar-criar" aria-label="Fechar janela de criar conta">✕</button>
+    </div>
+    <div id="erro-criar" aria-live="polite"></div>
+    <form id="form-criar" class="form-login" autocomplete="on">
+      <label>Nome da empresa
+        <input type="text" id="criar-empresa" maxlength="120" autocomplete="organization" required>
+      </label>
+      <label>CNPJ da empresa
+        <input type="text" id="criar-cnpj" maxlength="18" inputmode="numeric" autocomplete="off"
+               placeholder="00.000.000/0001-00" required>
+      </label>
+      <label>Seu nome
+        <input type="text" id="criar-nome" maxlength="120" autocomplete="name" required>
+      </label>
+      <label>E-mail
+        <input type="email" id="criar-email" autocomplete="email" required>
+      </label>
+      <label>Senha
+        <input type="password" id="criar-senha" autocomplete="new-password" minlength="8" required>
+      </label>
+      <p class="dica">Pelo menos 8 caracteres. É com esse e-mail e senha que você entra depois.</p>
+      <div class="modal-acoes">
+        <button type="button" class="sec" id="btn-cancelar-criar">Cancelar</button>
+        <button type="submit" id="btn-criar">Criar conta e entrar</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<!-- Janela flutuante: esqueci / redefinir senha -->
+<div class="modal-fundo" id="modal-senha" hidden>
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-senha" aria-describedby="dica-senha">
+    <div class="modal-topo">
+      <div>
+        <h2 id="titulo-senha">Recuperar senha</h2>
+        <p class="dica" id="dica-senha">Informe seu e-mail. Se ele tiver conta, enviaremos um link válido por 1 hora. Se o e-mail não chegar, o administrador da empresa pode gerar o link em Cadastros &gt; Usuários e segurança.</p>
+      </div>
+      <button type="button" class="sec mini modal-fechar" id="btn-fechar-senha" aria-label="Fechar janela de senha">✕</button>
+    </div>
+    <div id="erro-senha" aria-live="polite"></div>
+    <form id="form-esqueci" class="form-login" autocomplete="on">
+      <label>E-mail
+        <input type="email" id="esqueci-email" autocomplete="email" required>
+      </label>
+      <div class="modal-acoes">
+        <button type="button" class="sec" id="btn-cancelar-senha">Cancelar</button>
+        <button type="submit" id="btn-enviar-link">Enviar link</button>
+      </div>
+    </form>
+    <form id="form-redefinir" class="form-login" autocomplete="on" hidden>
+      <label>Nova senha
+        <input type="password" id="redefinir-senha" autocomplete="new-password" minlength="8" required>
+      </label>
+      <label>Repita a nova senha
+        <input type="password" id="redefinir-senha-2" autocomplete="new-password" minlength="8" required>
+      </label>
+      <p class="dica">Pelo menos 8 caracteres. Ao redefinir, as sessões antigas são encerradas.</p>
+      <div class="modal-acoes">
+        <button type="button" class="sec" id="btn-cancelar-redefinir">Cancelar</button>
+        <button type="submit" id="btn-redefinir">Salvar nova senha</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<!-- comum.js traz as ferramentas de todas as páginas; o segundo
+     script é só desta página. Ficam no fim para a tela já existir
+     quando eles rodarem. -->
+<script src="js/comum.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

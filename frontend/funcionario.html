@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!--
+  Tela de um funcionário (funcionario.html?id=123): resumo das
+  semanas, calendário do mês fechado, horários, férias/
+  afastamentos e banco de horas. Quem cuida da tela é
+  js/funcionario.js; o nome no título troca pelo nome da pessoa.
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funcionário | Gestão de equipe</title>
+  <meta name="description" content="Escala, horários, férias, afastamentos e banco de horas de um funcionário.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/funcionario.css">
+</head>
+<body>
+<main>
+  <!-- menu do topo (o nome da empresa e o botão Sair entram via js/comum.js) -->
+  <nav class="menu" aria-label="Principal">
+    <a href="index.html">Início</a>
+    <a href="escala.html">Escala</a>
+    <a href="cadastros.html">Cadastros</a>
+    <a href="ajustes.html">Ajustes</a>
+  </nav>
+
+  <p class="voltar"><a href="escala.html">← Voltar para a escala</a></p>
+  <h1 id="nome">Funcionário</h1>
+  <p class="sub" id="resumo-cadastro">Carregando…</p>
+
+  <!-- período do resumo das semanas -->
+  <section class="controles" aria-label="Período da escala">
+    <label>Início (segunda-feira)
+      <input type="date" id="inicio">
+    </label>
+    <label>Semanas
+      <input type="number" id="semanas" min="1" max="12" value="4">
+    </label>
+    <button id="atualizar" type="button">Atualizar</button>
+    <span class="dica">A escala abaixo é a efetiva: base + trocas aprovadas + substituições + afastamentos.</span>
+  </section>
+
+  <!-- avisos de sucesso/erro aparecem aqui (aria-live: leitor de tela anuncia) -->
+  <div id="mensagens" aria-live="polite"></div>
+
+  <!-- resumo semana a semana: horas, meta e situação -->
+  <section class="painel">
+    <h2>Resumo das semanas</h2>
+    <p class="dica">Semana abaixo da jornada por causa de férias aparece como <strong>justificado por férias</strong> e não conta como ponto de atenção: a meta é ajustada descontando férias e feriado com empresa fechada conforme o regime (5x2, 6x1 ou 12x36). Quando aparecer <strong>ponto de atenção</strong>, clique no link para ver exatamente o que aconteceu naquela semana.</p>
+    <div class="rolagem moldura" id="resumo-semanas"></div>
+  </section>
+
+  <!-- calendário do mês fechado, com setas para trocar de mês -->
+  <section class="painel">
+    <div class="painel-topo">
+      <h2>Escala e horários no período</h2>
+      <div class="mes-controles">
+        <button type="button" class="sec mini" id="mes-anterior" aria-label="Mês anterior">←</button>
+        <label class="sr" for="mes">Mês</label>
+        <input type="month" id="mes">
+        <button type="button" class="sec mini" id="mes-proximo" aria-label="Próximo mês">→</button>
+      </div>
+    </div>
+    <p class="dica">Calendário do mês fechado: todos os dias do mês, com turno e horário, folga, férias/afastamento ou “sem escala” quando aquele dia ainda não foi gerado.</p>
+    <ul class="legenda-calendario">
+      <li><span class="amostra trabalha"></span> Trabalha</li>
+      <li><span class="amostra folga"></span> Folga</li>
+      <li><span class="amostra ferias"></span> Férias</li>
+      <li><span class="amostra afastado"></span> Afastamento</li>
+      <li><span class="amostra feriado"></span> Feriado (empresa fechada)</li>
+      <li><span class="amostra sem-escala"></span> Sem escala gerada</li>
+    </ul>
+    <div id="escala"></div>
+  </section>
+
+  <!-- horários, férias/afastamentos e banco de horas, lado a lado -->
+  <div class="grade-paineis">
+    <section class="painel">
+      <h2 id="titulo-horarios">Horários</h2>
+      <div id="horarios"></div>
+    </section>
+
+    <section class="painel">
+      <div class="painel-topo">
+        <h2>Férias e afastamentos</h2>
+        <button type="button" class="mini" id="btn-abrir-afastamento">+ Adicionar</button>
+      </div>
+      <p class="dica">Férias e afastamentos programados (cirurgia, licença, consulta) podem ser marcados antes: o gerador e a escala efetiva já respeitam as datas — e o horário, quando informado.</p>
+      <div id="afastamentos"></div>
+    </section>
+
+    <section class="painel">
+      <h2>Banco de horas</h2>
+      <p class="dica">Saldo inicial + lançamentos manuais ficam registrados. A variação da escala do período escolhido aparece separada para não duplicar com lançamento manual de compensação.</p>
+      <div id="banco-horas"></div>
+    </section>
+  </div>
+</main>
+
+
+<!-- Janela flutuante: adicionar férias ou afastamento programado -->
+<div class="modal-fundo" id="modal-afastamento" hidden>
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-afastamento" aria-describedby="dica-afastamento">
+    <div class="modal-topo">
+      <div>
+        <h2 id="titulo-afastamento">Adicionar férias ou afastamento</h2>
+        <p class="dica" id="dica-afastamento">Marque com antecedência: férias, cirurgia, licença ou falta programada. Sem horário, vale o dia inteiro. Com horário, só o turno que encosta nele é afetado — cirurgia às 14h não tira a pessoa do turno da manhã.</p>
+      </div>
+      <button type="button" class="sec mini modal-fechar" id="btn-fechar-afastamento" aria-label="Fechar janela">✕</button>
+    </div>
+    <div id="erro-afastamento" aria-live="polite"></div>
+    <form id="form-afastamento" class="form-modal">
+      <label>Tipo
+        <select id="af-tipo">
+          <option value="ferias">Férias</option>
+          <option value="outro">Outro afastamento (cirurgia, licença, consulta…)</option>
+          <option value="falta">Falta</option>
+        </select>
+      </label>
+      <div class="form-linha">
+        <label>Data de início
+          <input type="date" id="af-inicio" required>
+        </label>
+        <label>Data de fim
+          <input type="date" id="af-fim" required>
+        </label>
+      </div>
+      <label class="checkbox-linha">
+        <input type="checkbox" id="af-com-horario">
+        Informar horário (afastamento parcial)
+      </label>
+      <div class="form-linha" id="campos-horario" hidden>
+        <label>Horário de início
+          <input type="time" id="af-hora-inicio" value="14:00">
+        </label>
+        <label>Horário de fim
+          <input type="time" id="af-hora-fim" value="18:00">
+        </label>
+      </div>
+      <label>Motivo (opcional)
+        <input type="text" id="af-motivo" maxlength="255" placeholder="Ex.: cirurgia no joelho, licença médica, férias programadas">
+      </label>
+      <div class="modal-acoes">
+        <button type="button" class="sec" id="btn-cancelar-afastamento">Cancelar</button>
+        <button type="submit" id="btn-salvar-afastamento">Adicionar</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<!-- Janela flutuante: detalhe do ponto de atenção da semana -->
+<div class="modal-fundo" id="modal-atencao" hidden>
+  <section class="modal modal-atencao" role="dialog" aria-modal="true" aria-labelledby="titulo-atencao" aria-describedby="subtitulo-atencao">
+    <div class="modal-topo">
+      <div>
+        <h2 id="titulo-atencao">Ponto de atenção</h2>
+        <p class="dica" id="subtitulo-atencao"></p>
+      </div>
+      <button type="button" class="sec mini modal-fechar" id="btn-fechar-atencao" aria-label="Fechar janela">✕</button>
+    </div>
+    <div id="conteudo-atencao"></div>
+    <div class="modal-acoes">
+      <button type="button" id="btn-entendi-atencao">Entendi</button>
+    </div>
+  </section>
+</div>
+
+<!-- comum.js traz as ferramentas de todas as páginas; o segundo
+     script é só desta página. Ficam no fim para a tela já existir
+     quando eles rodarem. -->
+<script src="js/comum.js"></script>
+<script src="js/funcionario.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!--
+  Página de cadastros: monta a operação — setores, funcionários,
+  turnos, cobertura, horários de cada pessoa, feriados, usuários
+  e auditoria. As abas são desenhadas por js/cadastros.js dentro
+  do painel vazio (#painel) aqui embaixo.
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastros | Gestão de equipe</title>
+  <meta name="description" content="Cadastre setores, turnos, cobertura, funcionários e os horários de cada pessoa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/cadastros.css">
+</head>
+<body>
+<main>
+  <!-- menu do topo (o nome da empresa e o botão Sair entram via js/comum.js) -->
+  <nav class="menu" aria-label="Principal">
+    <a href="index.html">Início</a>
+    <a href="escala.html">Escala</a>
+    <a href="cadastros.html" aria-current="page">Cadastros</a>
+    <a href="ajustes.html">Ajustes</a>
+  </nav>
+
+  <h1>Cadastros</h1>
+  <p class="sub">Monte o setor: turnos, quantas pessoas cada turno precisa, funcionários e quando cada um pode trabalhar. Depois é só gerar a escala.</p>
+
+  <!-- escolha do setor e formulário de novo/renomear (abre e fecha via JS) -->
+  <section class="painel" aria-label="Setor">
+    <div class="barra-setor">
+      <label>Setor
+        <select id="setor"></select>
+      </label>
+      <button type="button" class="sec" id="novo-setor">Novo setor</button>
+      <button type="button" class="sec" id="renomear-setor">Renomear</button>
+      <button type="button" class="perigo" id="excluir-setor">Excluir</button>
+    </div>
+    <form class="form form-setor oculto" id="form-setor">
+      <label>Nome do setor
+        <input type="text" id="setor-nome" maxlength="80" autocomplete="off" required>
+      </label>
+      <button type="submit" id="salvar-setor">Salvar setor</button>
+      <button type="button" class="sec" id="cancelar-setor">Cancelar</button>
+    </form>
+  </section>
+
+  <!-- avisos de sucesso/erro aparecem aqui (aria-live: leitor de tela anuncia) -->
+  <div id="mensagens" aria-live="polite"></div>
+
+  <!-- abas: clique ou setas do teclado trocam o painel abaixo -->
+  <div class="abas" role="tablist" aria-label="Cadastros do setor" id="abas">
+    <button role="tab" type="button" aria-controls="painel" data-aba="funcionarios" aria-selected="true">Funcionários</button>
+    <button role="tab" type="button" aria-controls="painel" data-aba="turnos" aria-selected="false">Turnos</button>
+    <button role="tab" type="button" aria-controls="painel" data-aba="cobertura" aria-selected="false">Cobertura</button>
+    <button role="tab" type="button" aria-controls="painel" data-aba="disponibilidade" aria-selected="false">Horários de cada pessoa</button>
+    <button role="tab" type="button" aria-controls="painel" data-aba="feriados" aria-selected="false">Feriados</button>
+    <button role="tab" type="button" aria-controls="painel" data-aba="usuarios" aria-selected="false">Usuários e segurança</button>
+    <button role="tab" type="button" aria-controls="painel" data-aba="auditoria" aria-selected="false">Auditoria</button>
+  </div>
+  <!-- painel da aba aberta: o conteúdo é desenhado pelo JS da página -->
+  <section class="painel painel-aba" id="painel" role="tabpanel" tabindex="0" aria-label="Conteúdo da aba selecionada"></section>
+</main>
+
+<!-- comum.js traz as ferramentas de todas as páginas; o segundo
+     script é só desta página. Ficam no fim para a tela já existir
+     quando eles rodarem. -->
+<script src="js/comum.js"></script>
+<script src="js/cadastros.js"></script>
+</body>
+</html>

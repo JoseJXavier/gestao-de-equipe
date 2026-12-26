@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!--
+  Página de ajustes: trocas de folga, férias/faltas com
+  substituição, mudança de horário permanente e pendências.
+  Tudo entra por cima da escala base e some sozinho depois das
+  datas. As abas são desenhadas por js/ajustes.js no #painel.
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajustes | Gestão de equipe</title>
+  <meta name="description" content="Trocas de folga, férias e faltas com substituição, mudança de horário e pendências da escala.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/ajustes.css">
+</head>
+<body>
+<main>
+  <!-- menu do topo (o nome da empresa e o botão Sair entram via js/comum.js) -->
+  <nav class="menu" aria-label="Principal">
+    <a href="index.html">Início</a>
+    <a href="escala.html">Escala</a>
+    <a href="cadastros.html">Cadastros</a>
+    <a href="ajustes.html" aria-current="page">Ajustes</a>
+  </nav>
+
+  <h1>Ajustes da escala</h1>
+  <p class="sub">Trocas de folga, férias e faltas com substituição, mudança de horário permanente e pendências. Tudo fica por cima da escala base: passadas as datas, o cronograma volta ao normal sozinho.</p>
+
+  <!-- setor e período usados pelas abas -->
+  <section class="controles" aria-label="Setor e período">
+    <label>Setor
+      <select id="setor"></select>
+    </label>
+    <label>Início do período (segunda-feira)
+      <input type="date" id="inicio">
+    </label>
+    <label>Semanas
+      <input type="number" id="semanas" min="1" max="12" value="4">
+    </label>
+    <span class="dica">O período é usado na análise de mudança de horário e nas pendências.</span>
+  </section>
+
+  <!-- avisos de sucesso/erro aparecem aqui (aria-live: leitor de tela anuncia) -->
+  <div id="mensagens" aria-live="polite"></div>
+
+  <!-- abas: clique ou setas do teclado trocam o painel abaixo -->
+  <div class="abas" role="tablist" aria-label="Ajustes do setor" id="abas">
+    <button role="tab" type="button" aria-controls="painel" data-aba="trocas" aria-selected="true">Trocas de folga</button>
+    <button role="tab" type="button" aria-controls="painel" data-aba="afastamentos" aria-selected="false">Férias, faltas e substituições</button>
+    <button role="tab" type="button" aria-controls="painel" data-aba="mudanca" aria-selected="false">Mudança de horário</button>
+    <button role="tab" type="button" aria-controls="painel" data-aba="pendencias" aria-selected="false">Pendências</button>
+  </div>
+  <!-- painel da aba aberta: o conteúdo é desenhado pelo JS da página -->
+  <section class="painel painel-aba" id="painel" role="tabpanel" tabindex="0" aria-label="Conteúdo da aba selecionada"></section>
+</main>
+
+<!-- comum.js traz as ferramentas de todas as páginas; o segundo
+     script é só desta página. Ficam no fim para a tela já existir
+     quando eles rodarem. -->
+<script src="js/comum.js"></script>
+<script src="js/ajustes.js"></script>
+</body>
+</html>
