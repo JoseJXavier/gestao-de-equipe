@@ -1,0 +1,28 @@
+# Dependências instaladas pelo npm (são recriadas com `npm install`)
+node_modules/
+
+# Variáveis de ambiente reais e segredos.
+# O arquivo .env.example é o modelo público e deve continuar no repositório.
+.env
+.env.*
+!.env.example
+
+# Backups exportados pelo sistema (contêm dados da empresa e hashes de senha)
+backups/
+backup*.json
+*-backup.json
+
+# Logs, cobertura de testes e arquivos temporários
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+coverage/
+tmp/
+temp/
+
+# Arquivos do sistema operacional e do editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
