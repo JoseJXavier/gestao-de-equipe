@@ -1,0 +1,26 @@
+{
+  "name": "gestao-de-equipe",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Sistema de gestão de funcionários e escalas de trabalho: geração automática, regimes 5x2/6x1/12x36, trocas, substituições, feriados, banco de horas, publicação, auditoria e backup",
+  "scripts": {
+    "dev": "nodemon backend/server.js",
+    "start": "node backend/server.js",
+    "test": "node --test tests/*.test.js",
+    "test:mysql": "node tests/integracao-mysql.js",
+    "backup": "node scripts/backup-empresa.js",
+    "restaurar": "node scripts/restaurar-empresa.js",
+    "audit:deps": "npm audit --audit-level=high"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^5.0.0",
+    "mysql2": "^3.11.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
