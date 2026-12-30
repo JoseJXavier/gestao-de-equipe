@@ -10,7 +10,7 @@
 const path = require('path');
 // Carrega o .env da raiz do projeto mesmo se o servidor for iniciado de
 // outra pasta (o dotenv, por padrão, procuraria na pasta atual).
-require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
+require('dotenv').config({ path: path.join(__dirname, '..', '.env'), quiet: true });
 const mysql = require('mysql2/promise');
 
 if (!process.env.DB_HOST || !process.env.DB_USER || !process.env.DB_NAME) {
